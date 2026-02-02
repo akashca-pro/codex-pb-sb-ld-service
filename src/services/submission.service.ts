@@ -610,9 +610,9 @@ export class SubmissionService implements ISubmissionService {
 
         const prompt = generateHintPrompt({
             problemTitle : problem?.title!,
-            problemDescription : problem?.description!,
+            // problemDescription : problem?.description!,
             language : req.language,
-            solutionRoadmap : problem?.solutionRoadmap!,
+            // solutionRoadmap : problem?.solutionRoadmap!,
             userCode : JSON.parse(req.userCode)
         });
 
