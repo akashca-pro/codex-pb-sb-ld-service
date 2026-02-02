@@ -1,5 +1,9 @@
-import { GoogleGenAI } from "@google/genai";
+import { VertexAI } from "@google-cloud/vertexai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });
+const projectId = process.env.GCP_PROJECT_ID!;
+const location = process.env.GCP_LOCATION || "us-central1";
 
-export default ai
+const vertexAI = new VertexAI({ project: projectId, location });
+const model = vertexAI.getGenerativeModel({ model: "gemini-2.0-flash-001" });
+
+export default model;
