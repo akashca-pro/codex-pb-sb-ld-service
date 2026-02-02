@@ -21,7 +21,7 @@ import { ICacheProvider } from "@/libs/cache/ICacheProvider.interface";
 import { LeaderboardData } from "@/dtos/Leaderboard.dto";
 import grpcUserService from '@/transport/grpc/client/UserServices'
 import { IAiHintUsageRepository } from "@/repos/interfaces/aiHintUsage.repository.interface";
-import ai from "@/config/gemini";
+import model from "@/config/gemini";
 import { generateFullSolutionPrompt, generateHintPrompt } from "@/utils/promptGenerator";
 
 /**
@@ -559,10 +559,8 @@ export class SubmissionService implements ISubmissionService {
         })
         logger.debug(`[SERVICE] Generated full solution prompt`, { preview: prompt.slice(0, 150) + "..." });
 
-        const aiResponse = await ai.models.generateContent({
-            model : "gemini-2.0-flash",
-            contents : prompt
-        })
+        const result = await model.generateContent(prompt);
+        const aiResponse = result.response;
         logger.debug(`[SERVICE] AI response received`);
         const fullSolution = aiResponse.candidates?.[0]?.content?.parts?.[0]?.text;
         await this.#_cacheProvider.set(cacheKey, {solution : fullSolution}, 86400);
@@ -618,10 +616,8 @@ export class SubmissionService implements ISubmissionService {
 
         logger.debug(`[SERVICE] Generated AI prompt`, { preview: prompt.slice(0, 150) + "..." });
         
-        const aiResponse = await ai.models.generateContent({
-            model : "gemini-2.0-flash",
-            contents : prompt
-        })
+        const result = await model.generateContent(prompt);
+        const aiResponse = result.response;
         const rawText = aiResponse.candidates?.[0]?.content?.parts?.[0]?.text;
         console.log(rawText)
         const cleanedText = rawText!.replace(/```json|```/g, "").trim();
